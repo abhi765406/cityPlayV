@@ -18,6 +18,14 @@ jobs:
           version: 4.3.0
           use-dotnet: false
 
+      # setup-android downloads recent command-line tools which require JDK 17+.
+      # Install Java 17 first; GitHub runner defaults can vary.
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Install Android SDK tools
         uses: android-actions/setup-android@v3
 
